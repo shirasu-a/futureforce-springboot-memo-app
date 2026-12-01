@@ -51,9 +51,12 @@ public class MemoController {
 	
 	    if (keyword == null || keyword.trim().isEmpty()) {
 	        memos = memoRepository.findAll();
-	    } else {
-	        memos = memoRepository.findByTitleContaining(keyword.trim());
-	    }
+
+} else {
+    memos = memoRepository.findByTitleContainingOrContentContaining(
+            keyword.trim(), keyword.trim());
+}
+
 	
 	    memos.sort(Comparator.comparing(Memo::getPriority));
 	
