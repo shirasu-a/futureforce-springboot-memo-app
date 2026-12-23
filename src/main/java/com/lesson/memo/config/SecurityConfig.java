@@ -18,19 +18,12 @@ public class SecurityConfig {
         .headers(headers -> headers
                 .frameOptions(frame -> frame.sameOrigin())
             )
-        .csrf(csrf -> csrf
-                .ignoringRequestMatchers("/h2-console/**")
-                )
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(
                     "/admin/signup",
                     "/admin/signin",
                     "/css/**",
                     "/js/**",
-                    "/images/**",
-                    "/webjars/**",
-                    "/h2-console",
-                    "/h2-console/**",
                     "/error"
                 ).permitAll()
                 .anyRequest().authenticated()
